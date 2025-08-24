@@ -1,0 +1,2595 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>Developing a Learning Culture</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+        background: #f0f2f5;
+        overflow: hidden;
+      }
+      .container {
+        width: 100%;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+      .slide {
+        display: none;
+        width: 90%;
+        max-width: 1000px;
+        margin: 5vh auto;
+        background: #fff;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        padding: 40px;
+        height: 80vh;
+        overflow: auto;
+        color: #333;
+      }
+      .slide.active {
+        display: block;
+        animation: fadeIn 0.4s ease-in;
+        height: 125vh;
+      }
+      .slide.active::-webkit-scrollbar {
+        display: none;
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+      h1 {
+        font-size: 2.8em;
+        color: #2e86ab;
+        margin-bottom: 20px;
+      }
+      h2 {
+        font-size: 2em;
+        color: #2e86ab;
+        margin: 30px 0 15px;
+      }
+      h3 {
+        font-size: 1.4em;
+        color: #a23b72;
+        margin: 20px 0 10px;
+      }
+      p,
+      li {
+        font-size: 1.1em;
+        line-height: 1.5;
+      }
+      ul {
+        margin-left: 20px;
+      }
+      .highlight {
+        background: #e9f7fe;
+        border-left: 5px solid #2e86ab;
+        padding: 20px;
+        margin: 20px 0;
+      }
+      .nav {
+        position: fixed;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 10px;
+      }
+      .btn {
+        background: #2e86ab;
+        color: #fff;
+        border: none;
+        padding: 12px 20px;
+        border-radius: 20px;
+        cursor: pointer;
+        font-size: 1em;
+        transition: background 0.3s;
+      }
+      .btn:hover {
+        background: #a23b72;
+      }
+      .btn:disabled {
+        background: #ccc;
+        cursor: not-allowed;
+      }
+      .counter {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background: rgba(46, 134, 171, 0.9);
+        color: #fff;
+        padding: 8px 15px;
+        border-radius: 15px;
+        font-weight: bold;
+      }
+      .title-slide {
+        display: flex !important;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        height: 80vh !important;
+        min-height: 150px;
+        text-align: center;
+        padding: 0px;
+        background: url(title_bg.png) center / cover no-repeat;
+        color: #fff;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        overflow-y: hidden;
+        margin-top: 5vh !important;
+        margin-bottom: 0;
+      }
+      .title-slide h1 {
+        font-size: 3.5em;
+        margin-bottom: 10px;
+        color: #fff;
+      }
+      .subtitle {
+        font-size: 1.8em;
+        color: #fff;
+        margin-bottom: 30px;
+      }
+      .info-line {
+        font-size: 1.2em;
+        color: #fff;
+        margin: 8px 0;
+      }
+
+      img.asset {
+        max-width: 100%;
+        margin: 20px 0;
+        border-radius: 8px;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 20px 0;
+      }
+
+      th,
+      td {
+        border: 2px solid #2e86ab;
+        padding: 15px;
+        text-align: left;
+      }
+
+      th {
+        background: #2e86ab;
+        color: white;
+        font-weight: bold;
+      }
+
+      tr:nth-child(even) {
+        background: #f8f9fa;
+      }
+
+      .responsibility-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 20px;
+        margin: 20px 0;
+      }
+
+      .responsibility-card {
+        background: #f8f9fa;
+        border: 2px solid #a23b72;
+        border-radius: 10px;
+        padding: 20px;
+      }
+
+      .step-number {
+        background: #2e86ab;
+        color: white;
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.8em;
+        font-weight: bold;
+        margin: 0 auto 20px;
+      }
+
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        margin: 30px 0;
+      }
+
+      .stat-card {
+        background: linear-gradient(135deg, #2e86ab, #a23b72);
+        color: white;
+        padding: 30px;
+        border-radius: 15px;
+        text-align: center;
+      }
+
+      .stat-card h3 {
+        color: #fdfdfd;
+      }
+
+      .stat-number {
+        font-size: 3em;
+        font-weight: bold;
+        margin-bottom: 10px;
+      }
+      .highlight h2,
+      .highlight h3 {
+        margin: 0;
+      }
+      /* Feedback button styling */
+      .feedback-btn {
+        background: linear-gradient(90deg, #3c9490, #1f807c);
+        color: #fff;
+        border: none;
+        padding: 15px 30px;
+        border-radius: 25px;
+        cursor: pointer;
+        font-size: 1.1em;
+        font-weight: bold;
+        margin-top: 20px;
+        transition: background 0.3s;
+      }
+      .feedback-btn:hover {
+        background: linear-gradient(270deg, #3c9490, #1f807c);
+      }
+
+      /* Modal styling */
+      .modal {
+        display: none;
+        position: fixed;
+        z-index: 1000;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+      }
+      .modal-content {
+        background: #fff;
+        margin: 3% auto;
+        padding: 0;
+        border-radius: 10px;
+        width: 90%;
+        max-width: 800px;
+        height: 85vh;
+        position: relative;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      }
+      .modal-header {
+        background: #e9f7fe;
+        color: #fff;
+        padding: 20px;
+        border-radius: 10px 10px 0 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .modal-header h2 {
+        margin: 0;
+        font-size: 1.8em;
+      }
+      .close {
+        color: #a23b72;
+        font-size: 28px;
+        font-weight: bold;
+        cursor: pointer;
+        line-height: 1;
+      }
+      .close:hover {
+        opacity: 0.7;
+      }
+      .modal-body {
+        padding: 0;
+        height: calc(85vh - 80px);
+      }
+      .form-container {
+        width: 100%;
+        height: 100%;
+        border: none;
+        border-radius: 0 0 10px 10px;
+      }
+      .form-placeholder {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100%;
+        background: #f8f9fa;
+        padding: 40px;
+        text-align: center;
+      }
+      .form-placeholder h3 {
+        color: #2e86ab;
+        margin-bottom: 20px;
+        font-size: 1.5em;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="counter">
+        <span id="current">1</span> / <span id="total">20</span>
+      </div>
+
+      <!-- Slide 1: Title Slide -->
+      <div class="slide active title-slide">
+        <h1>Developing a Learning Culture</h1>
+        <p class="subtitle">
+          Creating Psychologically Safe Learning Environments
+        </p>
+        <p class="info-line">
+          <strong>Implementation Period:</strong> July 2025 – April 2026
+        </p>
+        <p class="info-line">
+          <strong>Focus:</strong> Building Professional Learning Communities
+        </p>
+      </div>
+
+      <!-- Slide 2: Executive Summary -->
+      <div class="slide">
+        <h1>Executive Summary</h1>
+        <div class="highlight">
+          <h3>Vision</h3>
+          <p>
+            Transform our educational environment into a thriving learning
+            culture where psychological safety enables continuous professional
+            growth, collaborative problem-solving, and innovative teaching
+            practices.
+          </p>
+        </div>
+        <h2>Key Outcomes</h2>
+        <img
+          class="asset"
+          src="key_outcomes.png"
+          alt="Key Outcomes: 5 Steps, 9 Months, 100% Engagement"
+        />
+        <h2>Strategic Impact</h2>
+        <ul>
+          <li>
+            <strong>Enhanced Professional Development:</strong> Evidence-based
+            learning approaches
+          </li>
+          <li>
+            <strong>Improved Student Outcomes:</strong> Through collaborative
+            teaching practices
+          </li>
+          <li>
+            <strong>Sustainable Growth:</strong> Self-reinforcing learning
+            culture
+          </li>
+          <li>
+            <strong>Risk Mitigation:</strong> Comprehensive support systems
+          </li>
+        </ul>
+      </div>
+
+      <!-- Slide 3: Current State Analysis -->
+      <div class="slide">
+        <h1>Current State Analysis</h1>
+        <h2>Identified Challenges</h2>
+        <div class="highlight">
+          <h3>Professional Learning Environment</h3>
+          <ul>
+            <li>Limited psychological safety in professional discussions</li>
+            <li>Insufficient collaborative problem-solving frameworks</li>
+            <li>Gaps in evidence-based professional development</li>
+            <li>Need for structured peer learning systems</li>
+          </ul>
+        </div>
+        <img
+          class="asset"
+          src="challenges.png"
+          alt="Current State Challenges"
+        />
+        <h2>Assessment Methodology</h2>
+        <div class="timeline-item">
+          <h3>Initial Assessment Phase (July 14, 2025)</h3>
+          <p><strong>Lead:</strong> Ms. Minimol</p>
+          <p>
+            <strong>Approach:</strong> Comprehensive baseline evaluation of
+            current learning culture and psychological safety levels among staff
+          </p>
+          <ul>
+            <li>Psychological safety surveys</li>
+            <li>Focus group discussions</li>
+            <li>Observational studies</li>
+            <li>Individual interviews</li>
+          </ul>
+        </div>
+        <h2>Key Performance Indicators</h2>
+        <table>
+          <tr>
+            <th>Metric</th>
+            <th>Current State</th>
+            <th>Target State</th>
+          </tr>
+          <tr>
+            <td>Staff Psychological Safety Index</td>
+            <td>Baseline Assessment</td>
+            <td>Significant Improvement</td>
+          </tr>
+          <tr>
+            <td>Collaborative Learning Frequency</td>
+            <td>Limited</td>
+            <td>Regular & Structured</td>
+          </tr>
+          <tr>
+            <td>Professional Development Engagement</td>
+            <td>Variable</td>
+            <td>Consistently High</td>
+          </tr>
+        </table>
+      </div>
+
+      <!-- Slide 4: 5-Step Framework Overview -->
+      <div class="slide">
+        <h1>5-Step Implementation Framework</h1>
+
+        <div class="highlight">
+          <h2>Systematic Approach to Culture Transformation</h2>
+          <p>
+            Our comprehensive framework ensures sustainable development of a
+            learning culture through evidence-based practices and structured
+            implementation.
+          </p>
+          <img
+            class="asset"
+            src="framework_visual.png"
+            alt="5-Step Framework Visual"
+          />
+        </div>
+
+        <div class="responsibility-grid">
+          <div class="responsibility-card">
+            <div class="step-number">1</div>
+            <h3>Assess Current Learning Culture</h3>
+            <p><strong>Timeline:</strong> July 2025</p>
+            <p>
+              <strong>Focus:</strong> Baseline evaluation and needs assessment
+            </p>
+          </div>
+
+          <div class="responsibility-card">
+            <div class="step-number">2</div>
+            <h3>Build Psychological Safety</h3>
+            <p><strong>Timeline:</strong> August-September 2025</p>
+            <p>
+              <strong>Focus:</strong> Foundation building and trust development
+            </p>
+          </div>
+
+          <div class="responsibility-card">
+            <div class="step-number">3</div>
+            <h3>Implement Learning Structures</h3>
+            <p><strong>Timeline:</strong> October-November 2025</p>
+            <p><strong>Focus:</strong> Systems and processes establishment</p>
+          </div>
+
+          <div class="responsibility-card">
+            <div class="step-number">4</div>
+            <h3>Foster Collaborative Learning</h3>
+            <p><strong>Timeline:</strong> December 2025-February 2026</p>
+            <p><strong>Focus:</strong> Peer learning and knowledge sharing</p>
+          </div>
+
+          <div class="responsibility-card">
+            <div class="step-number">5</div>
+            <h3>Sustain & Evaluate</h3>
+            <p><strong>Timeline:</strong> March-April 2026</p>
+            <p>
+              <strong>Focus:</strong> Long-term sustainability and impact
+              assessment
+            </p>
+          </div>
+
+          <div class="responsibility-card">
+            <div class="step-number">i</div>
+            <h3>Continuous Cycle</h3>
+            <p>
+              <strong>Approach:</strong> Iterative improvement based on evidence
+              and feedback
+            </p>
+            <p><strong>Outcome:</strong> Self-sustaining learning culture</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 5: Step 1 - Assess Current Learning Culture -->
+      <div class="slide">
+        <div class="step-number">1</div>
+        <h1>Step 1: Assess Current Learning Culture</h1>
+
+        <div class="timeline-item">
+          <h3>Implementation Timeline: July 14, 2025 - July 30, 2025</h3>
+          <p><strong>Responsible Person:</strong> Ms. Minimol</p>
+          <p><strong>Duration:</strong> 2 weeks intensive assessment period</p>
+        </div>
+
+        <h2>Comprehensive Assessment Strategy</h2>
+        <div class="highlight">
+          <h3>Assessment Methodology</h3>
+          <ul>
+            <li>
+              <strong>Psychological Safety Surveys:</strong> Anonymous staff
+              questionnaires measuring comfort levels in sharing ideas, asking
+              questions, and admitting mistakes
+            </li>
+            <li>
+              <strong>Focus Group Discussions:</strong> Structured conversations
+              with diverse staff groups to understand current learning barriers
+              and opportunities
+            </li>
+            <li>
+              <strong>Observational Studies:</strong> Systematic observation of
+              existing professional learning interactions and collaborative
+              practices
+            </li>
+            <li>
+              <strong>Individual Interviews:</strong> Confidential one-on-one
+              discussions with key stakeholders to gather deeper insights
+            </li>
+          </ul>
+        </div>
+
+        <h2>Data Collection Framework</h2>
+        <table>
+          <tr>
+            <th>Assessment Area</th>
+            <th>Method</th>
+            <th>Participants</th>
+            <th>Timeline</th>
+          </tr>
+          <tr>
+            <td>Current Learning Practices</td>
+            <td>Survey & Observation</td>
+            <td>All Staff</td>
+            <td>Week 1</td>
+          </tr>
+          <tr>
+            <td>Psychological Safety Levels</td>
+            <td>Anonymous Survey</td>
+            <td>100% Staff Participation</td>
+            <td>Week 1</td>
+          </tr>
+          <tr>
+            <td>Professional Development Needs</td>
+            <td>Focus Groups</td>
+            <td>Representative Sample</td>
+            <td>Week 2</td>
+          </tr>
+          <tr>
+            <td>Leadership Perspectives</td>
+            <td>Individual Interviews</td>
+            <td>Key Leaders</td>
+            <td>Week 2</td>
+          </tr>
+        </table>
+
+        <h2>Expected Deliverables</h2>
+        <ul>
+          <li>
+            Comprehensive baseline report on current learning culture status
+          </li>
+          <li>Identification of specific areas requiring intervention</li>
+          <li>
+            Stakeholder readiness assessment for culture change initiatives
+          </li>
+          <li>
+            Customized recommendations for subsequent implementation steps
+          </li>
+        </ul>
+
+        <img
+          class="asset"
+          src="assessment_table.png"
+          alt="Assessment Data Collection Table"
+        />
+      </div>
+
+      <!-- Slide 6: Step 2 - Build Psychological Safety -->
+      <div class="slide">
+        <div class="step-number">2</div>
+        <h1>Step 2: Build Psychological Safety</h1>
+
+        <div class="timeline-item">
+          <h3>Implementation Timeline: August 1, 2025 - September 30, 2025</h3>
+          <p><strong>Responsible Person:</strong> Ms. Bindhu</p>
+          <p><strong>Duration:</strong> 8 weeks foundation building</p>
+        </div>
+
+        <h2>Psychological Safety Development Strategy</h2>
+        <div class="highlight">
+          <h3>Core Components</h3>
+          <ul>
+            <li>
+              <strong>Leadership Modeling:</strong> Train leaders to demonstrate
+              vulnerability, admit mistakes, and encourage questioning without
+              fear of retribution
+            </li>
+            <li>
+              <strong>Communication Protocols:</strong> Establish clear
+              guidelines for respectful, open dialogue and constructive feedback
+            </li>
+            <li>
+              <strong>Trust-Building Activities:</strong> Structured
+              team-building exercises focused on professional vulnerability and
+              mutual support
+            </li>
+            <li>
+              <strong>Safe Space Creation:</strong> Designate physical and
+              virtual spaces specifically for open professional learning
+              discussions
+            </li>
+          </ul>
+        </div>
+        <img
+          class="asset"
+          src="safety_components.png"
+          alt="Psychological Safety Components"
+        />
+
+        <h2>Implementation Phases</h2>
+
+        <div class="timeline-item">
+          <h3>Phase 1: Leadership Preparation (August 1-15)</h3>
+          <ul>
+            <li>
+              Leadership team workshops on psychological safety principles
+            </li>
+            <li>Development of communication guidelines and protocols</li>
+            <li>
+              Training on facilitation of psychologically safe learning
+              environments
+            </li>
+          </ul>
+        </div>
+
+        <div class="timeline-item">
+          <h3>Phase 2: Staff Engagement (August 16-September 15)</h3>
+          <ul>
+            <li>
+              All-staff workshops on the importance of psychological safety in
+              learning
+            </li>
+            <li>
+              Interactive training sessions on giving and receiving constructive
+              feedback
+            </li>
+            <li>Establishment of professional learning norms and agreements</li>
+          </ul>
+        </div>
+
+        <div class="timeline-item">
+          <h3>Phase 3: Practice & Reinforcement (September 16-30)</h3>
+          <ul>
+            <li>
+              Guided practice sessions for applying psychological safety
+              principles
+            </li>
+            <li>
+              Peer observation and feedback on creating safe learning
+              environments
+            </li>
+            <li>Initial assessment of psychological safety improvements</li>
+          </ul>
+        </div>
+
+        <h2>Success Metrics</h2>
+        <ul>
+          <li>
+            Increased comfort levels in sharing professional challenges and
+            mistakes
+          </li>
+          <li>
+            More frequent questions and idea-sharing during professional
+            discussions
+          </li>
+          <li>
+            Reduced defensive behaviors and increased openness to feedback
+          </li>
+          <li>Measurable improvement in psychological safety survey scores</li>
+        </ul>
+      </div>
+
+      <!-- Slide 7: Step 3 - Implement Learning Structures -->
+      <div class="slide">
+        <div class="step-number">3</div>
+        <h1>Step 3: Implement Learning Structures</h1>
+
+        <div class="timeline-item">
+          <h3>Implementation Timeline: October 1, 2025 - November 30, 2025</h3>
+          <p><strong>Responsible Person:</strong> Ms. Rashida</p>
+          <p><strong>Duration:</strong> 8 weeks structural development</p>
+        </div>
+
+        <h2>Learning Structure Framework</h2>
+        <div class="highlight">
+          <h3>Systematic Learning Infrastructure</h3>
+          <p>
+            Establish formal and informal structures that support continuous
+            professional learning, knowledge sharing, and collaborative
+            problem-solving throughout the organization.
+          </p>
+        </div>
+
+        <h2>Key Learning Structures</h2>
+
+        <div class="responsibility-grid">
+          <div class="responsibility-card">
+            <h3>Professional Learning Communities (PLCs)</h3>
+            <ul>
+              <li>Subject-area learning teams</li>
+              <li>Grade-level collaborative groups</li>
+              <li>Cross-functional innovation teams</li>
+              <li>Regular meeting schedules and protocols</li>
+            </ul>
+          </div>
+
+          <div class="responsibility-card">
+            <h3>Mentoring & Coaching Systems</h3>
+            <ul>
+              <li>Formal mentoring partnerships</li>
+              <li>Peer coaching relationships</li>
+              <li>Leadership coaching programs</li>
+              <li>Structured feedback mechanisms</li>
+            </ul>
+          </div>
+
+          <div class="responsibility-card">
+            <h3>Knowledge Management Systems</h3>
+            <ul>
+              <li>Digital resource libraries</li>
+              <li>Best practice documentation</li>
+              <li>Learning outcome tracking</li>
+              <li>Collaborative workspace platforms</li>
+            </ul>
+          </div>
+
+          <div class="responsibility-card">
+            <h3>Professional Development Pathways</h3>
+            <ul>
+              <li>Individualized learning plans</li>
+              <li>Skills-based competency frameworks</li>
+              <li>Internal and external learning opportunities</li>
+              <li>Recognition and advancement systems</li>
+            </ul>
+          </div>
+        </div>
+
+        <h2>Implementation Schedule</h2>
+        <table>
+          <tr>
+            <th>Week</th>
+            <th>Focus Area</th>
+            <th>Key Activities</th>
+          </tr>
+          <tr>
+            <td>1-2</td>
+            <td>PLC Formation</td>
+            <td>Team formation, charter development, meeting protocols</td>
+          </tr>
+          <tr>
+            <td>3-4</td>
+            <td>Mentoring Systems</td>
+            <td>Partnership matching, training, relationship establishment</td>
+          </tr>
+          <tr>
+            <td>5-6</td>
+            <td>Knowledge Systems</td>
+            <td>Platform setup, content migration, user training</td>
+          </tr>
+          <tr>
+            <td>7-8</td>
+            <td>Development Pathways</td>
+            <td>Individual planning, competency mapping, pathway design</td>
+          </tr>
+        </table>
+      </div>
+
+      <!-- Slide 8: Step 4 - Foster Collaborative Learning -->
+      <div class="slide">
+        <div class="step-number">4</div>
+        <h1>Step 4: Foster Collaborative Learning</h1>
+
+        <div class="timeline-item">
+          <h3>Implementation Timeline: December 1, 2025 - February 28, 2026</h3>
+          <p><strong>Responsible Person:</strong> Mr. Rajesh</p>
+          <p>
+            <strong>Duration:</strong> 12 weeks intensive collaboration
+            development
+          </p>
+        </div>
+
+        <h2>Collaborative Learning Strategy</h2>
+        <div class="highlight">
+          <h3>Building Learning Networks</h3>
+          <p>
+            Activate and optimize the learning structures established in Step 3
+            through systematic collaborative learning experiences that generate
+            shared knowledge, innovative solutions, and collective professional
+            growth.
+          </p>
+        </div>
+
+        <h2>Collaborative Learning Initiatives</h2>
+
+        <div class="timeline-item">
+          <h3>December 2025: Launch Phase</h3>
+          <ul>
+            <li>
+              <strong>Action Learning Projects:</strong> Cross-functional teams
+              tackle real school challenges using collaborative problem-solving
+              approaches
+            </li>
+            <li>
+              <strong>Peer Learning Circles:</strong> Regular structured
+              sessions where educators share experiences, challenges, and
+              solutions
+            </li>
+            <li>
+              <strong>Instructional Rounds:</strong> Collaborative classroom
+              observation and feedback processes focused on professional
+              learning
+            </li>
+          </ul>
+        </div>
+
+        <div class="timeline-item">
+          <h3>January 2026: Deepening Phase</h3>
+          <ul>
+            <li>
+              <strong>Learning Labs:</strong> Experimental spaces for testing
+              innovative teaching approaches with peer support and feedback
+            </li>
+            <li>
+              <strong>Knowledge Cafés:</strong> Informal learning sessions where
+              staff share expertise and learn from colleagues
+            </li>
+            <li>
+              <strong>Collaborative Research:</strong> Joint inquiry projects
+              investigating effective practices and student outcomes
+            </li>
+          </ul>
+        </div>
+
+        <div class="timeline-item">
+          <h3>February 2026: Integration Phase</h3>
+          <ul>
+            <li>
+              <strong>Best Practice Showcases:</strong> Formal presentations of
+              collaborative learning outcomes and discoveries
+            </li>
+            <li>
+              <strong>Learning Partnerships:</strong> Ongoing collaborative
+              relationships for sustained professional growth
+            </li>
+            <li>
+              <strong>Collective Impact Projects:</strong> School-wide
+              initiatives driven by collaborative learning insights
+            </li>
+          </ul>
+        </div>
+
+        <h2>Collaborative Learning Metrics</h2>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-number">100%</div>
+            <p>Staff Participation in Collaborative Learning</p>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">12</div>
+            <p>Active Learning Projects</p>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">75%</div>
+            <p>Reported Improvement in Professional Practice</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 9: Step 5 - Sustain & Evaluate -->
+      <div class="slide">
+        <div class="step-number">5</div>
+        <h1>Step 5: Sustain & Evaluate</h1>
+
+        <div class="timeline-item">
+          <h3>Implementation Timeline: March 1, 2026 - April 1, 2026</h3>
+          <p><strong>Responsible Person:</strong> Mr. Dileep</p>
+          <p><strong>Duration:</strong> 4 weeks sustainability planning</p>
+        </div>
+
+        <h2>Sustainability Framework</h2>
+        <div class="highlight">
+          <h3>Long-term Culture Preservation</h3>
+          <p>
+            Establish systems, processes, and structures that ensure the
+            learning culture continues to thrive, evolve, and improve beyond the
+            initial implementation period, creating a self-sustaining ecosystem
+            of professional growth.
+          </p>
+        </div>
+
+        <h2>Sustainability Components</h2>
+
+        <div class="responsibility-grid">
+          <div class="responsibility-card">
+            <h3>Embedding in Organizational Systems</h3>
+            <ul>
+              <li>
+                Integration into job descriptions and performance evaluations
+              </li>
+              <li>Incorporation into hiring and onboarding processes</li>
+              <li>Budget allocation for ongoing learning culture support</li>
+              <li>Policy updates reflecting learning culture values</li>
+            </ul>
+          </div>
+
+          <div class="responsibility-card">
+            <h3>Continuous Improvement Mechanisms</h3>
+            <ul>
+              <li>Regular culture assessment and feedback cycles</li>
+              <li>Adaptive learning structure modifications</li>
+              <li>Innovation and experimentation processes</li>
+              <li>External learning network connections</li>
+            </ul>
+          </div>
+
+          <div class="responsibility-card">
+            <h3>Leadership Development</h3>
+            <ul>
+              <li>Succession planning for learning culture champions</li>
+              <li>Leadership skill development in learning facilitation</li>
+              <li>Distributed leadership model implementation</li>
+              <li>Leadership accountability for culture maintenance</li>
+            </ul>
+          </div>
+
+          <div class="responsibility-card">
+            <h3>Recognition & Celebration</h3>
+            <ul>
+              <li>Learning achievement recognition programs</li>
+              <li>Success story documentation and sharing</li>
+              <li>Learning culture milestone celebrations</li>
+              <li>External recognition and award pursuits</li>
+            </ul>
+          </div>
+        </div>
+
+        <h2>Comprehensive Evaluation Plan</h2>
+        <table>
+          <tr>
+            <th>Evaluation Component</th>
+            <th>Measurement Method</th>
+            <th>Frequency</th>
+            <th>Success Indicators</th>
+          </tr>
+          <tr>
+            <td>Psychological Safety</td>
+            <td>Annual surveys & focus groups</td>
+            <td>Yearly</td>
+            <td>Sustained high safety scores</td>
+          </tr>
+          <tr>
+            <td>Learning Engagement</td>
+            <td>Participation tracking</td>
+            <td>Quarterly</td>
+            <td>Consistent high participation</td>
+          </tr>
+          <tr>
+            <td>Professional Growth</td>
+            <td>Competency assessments</td>
+            <td>Bi-annually</td>
+            <td>Demonstrated skill development</td>
+          </tr>
+          <tr>
+            <td>Student Impact</td>
+            <td>Academic outcome analysis</td>
+            <td>Annually</td>
+            <td>Improved student achievement</td>
+          </tr>
+        </table>
+      </div>
+
+      <!-- Slide 10: Complete Implementation Timeline -->
+      <div class="slide">
+        <h1>Complete Implementation Timeline</h1>
+
+        <div class="highlight">
+          <h2>9-Month Transformation Journey</h2>
+          <p>
+            Comprehensive timeline showing coordinated implementation of all
+            five steps with clear milestones, responsibilities, and
+            deliverables.
+          </p>
+        </div>
+
+        <div class="timeline-item">
+          <h3>Phase 1: Foundation (July 2025)</h3>
+          <p><strong>Lead:</strong> Ms. Minimol</p>
+          <ul>
+            <li>
+              <strong>July 14-30:</strong> Current learning culture assessment
+            </li>
+            <li>
+              <strong>Deliverables:</strong> Baseline report, needs analysis,
+              implementation roadmap
+            </li>
+            <li>
+              <strong>Success Criteria:</strong> Comprehensive understanding of
+              starting point
+            </li>
+          </ul>
+        </div>
+
+        <div class="timeline-item">
+          <h3>Phase 2: Safety Building (August-September 2025)</h3>
+          <p><strong>Lead:</strong> Ms. Bindhu</p>
+          <ul>
+            <li>
+              <strong>August 1-September 30:</strong> Psychological safety
+              development
+            </li>
+            <li>
+              <strong>Deliverables:</strong> Trust-building protocols,
+              communication guidelines
+            </li>
+            <li>
+              <strong>Success Criteria:</strong> Measurable increase in
+              psychological safety
+            </li>
+          </ul>
+        </div>
+
+        <div class="timeline-item">
+          <h3>Phase 3: Structure Creation (October-November 2025)</h3>
+          <p><strong>Lead:</strong> Ms. Rashida</p>
+          <ul>
+            <li>
+              <strong>October 1-November 30:</strong> Learning infrastructure
+              establishment
+            </li>
+            <li>
+              <strong>Deliverables:</strong> PLCs, mentoring systems, knowledge
+              platforms
+            </li>
+            <li>
+              <strong>Success Criteria:</strong> Fully operational learning
+              structures
+            </li>
+          </ul>
+        </div>
+
+        <div class="timeline-item">
+          <h3>
+            Phase 4: Collaboration Activation (December 2025-February 2026)
+          </h3>
+          <p><strong>Lead:</strong> Mr. Rajesh</p>
+          <ul>
+            <li>
+              <strong>December 1-February 28:</strong> Collaborative learning
+              implementation
+            </li>
+            <li>
+              <strong>Deliverables:</strong> Active learning projects, peer
+              networks
+            </li>
+            <li>
+              <strong>Success Criteria:</strong> Widespread collaborative
+              learning engagement
+            </li>
+          </ul>
+        </div>
+
+        <div class="timeline-item">
+          <h3>Phase 5: Sustainability Planning (March-April 2026)</h3>
+          <p><strong>Lead:</strong> Mr. Dileep</p>
+          <ul>
+            <li>
+              <strong>March 1-April 1:</strong> Long-term sustainability
+              establishment
+            </li>
+            <li>
+              <strong>Deliverables:</strong> Sustainability plan, evaluation
+              framework
+            </li>
+            <li>
+              <strong>Success Criteria:</strong> Self-sustaining learning
+              culture
+            </li>
+          </ul>
+        </div>
+
+        <h2>Critical Success Factors</h2>
+        <ul>
+          <li>
+            <strong>Leadership Commitment:</strong> Consistent support from all
+            organizational levels
+          </li>
+          <li>
+            <strong>Resource Allocation:</strong> Adequate time, budget, and
+            personnel support
+          </li>
+          <li>
+            <strong>Communication:</strong> Regular updates and transparent
+            progress sharing
+          </li>
+          <li>
+            <strong>Flexibility:</strong> Adaptive approach based on ongoing
+            feedback and assessment
+          </li>
+        </ul>
+      </div>
+
+      <!-- Slide 11: Team Responsibilities Matrix -->
+      <div class="slide">
+        <h1>Team Responsibilities Matrix</h1>
+
+        <div class="highlight">
+          <h2>Strategic Leadership Assignments</h2>
+          <p>
+            Clear accountability structure ensuring each phase has dedicated
+            leadership with specific expertise and responsibilities for
+            successful implementation.
+          </p>
+        </div>
+
+        <div class="responsibility-grid">
+          <div class="responsibility-card">
+            <h3>Ms. Minimol</h3>
+            <p><strong>Role:</strong> Assessment Lead</p>
+            <p><strong>Phase:</strong> Step 1 - Current State Analysis</p>
+            <p><strong>Key Responsibilities:</strong></p>
+            <ul>
+              <li>Design and execute comprehensive culture assessment</li>
+              <li>Analyze baseline psychological safety levels</li>
+              <li>Identify specific learning needs and gaps</li>
+              <li>Provide detailed recommendations for intervention</li>
+            </ul>
+            <p>
+              <strong>Success Metrics:</strong> Complete baseline report,
+              stakeholder buy-in
+            </p>
+          </div>
+
+          <div class="responsibility-card">
+            <h3>Ms. Bindhu</h3>
+            <p><strong>Role:</strong> Safety Development Lead</p>
+            <p>
+              <strong>Phase:</strong> Step 2 - Psychological Safety Building
+            </p>
+            <p><strong>Key Responsibilities:</strong></p>
+            <ul>
+              <li>Train leadership on psychological safety principles</li>
+              <li>Facilitate trust-building workshops</li>
+              <li>Establish communication protocols</li>
+              <li>Measure safety improvement outcomes</li>
+            </ul>
+            <p>
+              <strong>Success Metrics:</strong> Improved safety scores,
+              increased openness
+            </p>
+          </div>
+
+          <div class="responsibility-card">
+            <h3>Ms. Rashida</h3>
+            <p><strong>Role:</strong> Structure Implementation Lead</p>
+            <p><strong>Phase:</strong> Step 3 - Learning Systems Development</p>
+            <p><strong>Key Responsibilities:</strong></p>
+            <ul>
+              <li>Establish Professional Learning Communities</li>
+              <li>Implement mentoring and coaching systems</li>
+              <li>Create knowledge management platforms</li>
+              <li>Design professional development pathways</li>
+            </ul>
+            <p>
+              <strong>Success Metrics:</strong> Functional learning structures,
+              high engagement
+            </p>
+          </div>
+
+          <div class="responsibility-card">
+            <h3>Mr. Rajesh</h3>
+            <p><strong>Role:</strong> Collaboration Facilitation Lead</p>
+            <p>
+              <strong>Phase:</strong> Step 4 - Collaborative Learning Activation
+            </p>
+            <p><strong>Key Responsibilities:</strong></p>
+            <ul>
+              <li>Launch action learning projects</li>
+              <li>Facilitate peer learning circles</li>
+              <li>Coordinate knowledge sharing events</li>
+              <li>Measure collaborative learning outcomes</li>
+            </ul>
+            <p>
+              <strong>Success Metrics:</strong> Active participation, knowledge
+              generation
+            </p>
+          </div>
+
+          <div class="responsibility-card">
+            <h3>Mr. Dileep</h3>
+            <p><strong>Role:</strong> Sustainability Strategy Lead</p>
+            <p>
+              <strong>Phase:</strong> Step 5 - Long-term Culture Preservation
+            </p>
+            <p><strong>Key Responsibilities:</strong></p>
+            <ul>
+              <li>Develop sustainability frameworks</li>
+              <li>Embed practices in organizational systems</li>
+              <li>Create continuous improvement mechanisms</li>
+              <li>Design comprehensive evaluation systems</li>
+            </ul>
+            <p>
+              <strong>Success Metrics:</strong> Self-sustaining culture,
+              positive evaluations
+            </p>
+          </div>
+
+          <div class="responsibility-card">
+            <h3>Cross-Team Collaboration</h3>
+            <p><strong>Approach:</strong> Integrated Leadership Model</p>
+            <p><strong>Key Elements:</strong></p>
+            <ul>
+              <li>Weekly leadership team coordination meetings</li>
+              <li>Shared resource and knowledge pool</li>
+              <li>Joint problem-solving and decision-making</li>
+              <li>Continuous communication and feedback</li>
+            </ul>
+            <p>
+              <strong>Outcome:</strong> Seamless phase transitions, unified
+              vision
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 12: Expected Outcomes - Student Impact -->
+      <div class="slide">
+        <h1>Expected Outcomes: Student Impact</h1>
+
+        <div class="highlight">
+          <h2>Transforming Student Learning Through Professional Culture</h2>
+          <p>
+            The development of a strong learning culture among staff directly
+            translates to enhanced educational experiences and improved outcomes
+            for all students.
+          </p>
+        </div>
+
+        <h2>Direct Student Benefits</h2>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-number">↑25%</div>
+            <p>Projected Increase in Student Engagement</p>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">↑30%</div>
+            <p>Improvement in Collaborative Skills</p>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">↑20%</div>
+            <p>Enhanced Critical Thinking Abilities</p>
+          </div>
+        </div>
+
+        <h2>Learning Environment Enhancements</h2>
+
+        <div class="timeline-item">
+          <h3>Improved Teaching Quality</h3>
+          <ul>
+            <li>
+              <strong>Evidence-based Practices:</strong> Teachers implement
+              research-backed strategies learned through collaborative
+              professional development
+            </li>
+            <li>
+              <strong>Innovative Approaches:</strong> Psychological safety
+              enables experimentation with creative teaching methods
+            </li>
+            <li>
+              <strong>Continuous Improvement:</strong> Regular peer feedback and
+              learning leads to refined instructional practices
+            </li>
+            <li>
+              <strong>Student-Centered Focus:</strong> Enhanced professional
+              learning translates to more responsive teaching approaches
+            </li>
+          </ul>
+        </div>
+
+        <div class="timeline-item">
+          <h3>Enhanced Learning Experiences</h3>
+          <ul>
+            <li>
+              <strong>Collaborative Learning Models:</strong> Students benefit
+              from teachers who model collaborative problem-solving
+            </li>
+            <li>
+              <strong>Growth Mindset Culture:</strong> Professional learning
+              culture promotes similar attitudes in students
+            </li>
+            <li>
+              <strong>Personalized Learning:</strong> Teacher collaboration
+              leads to better understanding of diverse student needs
+            </li>
+            <li>
+              <strong>Real-world Applications:</strong> Cross-functional teacher
+              teams create more integrated, meaningful learning experiences
+            </li>
+          </ul>
+        </div>
+
+        <h2>Long-term Student Development</h2>
+        <table>
+          <tr>
+            <th>Student Outcome Area</th>
+            <th>Professional Culture Impact</th>
+            <th>Measurement Method</th>
+          </tr>
+          <tr>
+            <td>Academic Achievement</td>
+            <td>Improved instruction through collaborative learning</td>
+            <td>Standardized assessments, grades</td>
+          </tr>
+          <tr>
+            <td>Critical Thinking</td>
+            <td>Teachers model inquiry and reflection</td>
+            <td>Performance-based assessments</td>
+          </tr>
+          <tr>
+            <td>Collaboration Skills</td>
+            <td>Students learn from collaborative teacher culture</td>
+            <td>Project-based evaluations</td>
+          </tr>
+          <tr>
+            <td>Learning Resilience</td>
+            <td>Psychological safety principles modeled</td>
+            <td>Student surveys, behavioral observations</td>
+          </tr>
+        </table>
+      </div>
+
+      <!-- Slide 13: Expected Outcomes - Staff Professional Development -->
+      <div class="slide">
+        <h1>Expected Outcomes: Staff Professional Development</h1>
+
+        <div class="highlight">
+          <h2>Comprehensive Professional Growth and Development</h2>
+          <p>
+            The learning culture initiative will create unprecedented
+            opportunities for professional development, skill enhancement, and
+            career advancement for all staff members.
+          </p>
+        </div>
+
+        <h2>Professional Development Outcomes</h2>
+
+        <div class="responsibility-grid">
+          <div class="responsibility-card">
+            <h3>Enhanced Professional Competencies</h3>
+            <ul>
+              <li>
+                <strong>Collaborative Problem-Solving:</strong> Systematic
+                approach to addressing educational challenges
+              </li>
+              <li>
+                <strong>Reflective Practice:</strong> Regular self-assessment
+                and continuous improvement habits
+              </li>
+              <li>
+                <strong>Evidence-Based Decision Making:</strong> Use of data and
+                research in professional practice
+              </li>
+              <li>
+                <strong>Leadership Skills:</strong> Development of leadership
+                capabilities at all levels
+              </li>
+            </ul>
+          </div>
+
+          <div class="responsibility-card">
+            <h3>Improved Job Satisfaction</h3>
+            <ul>
+              <li>
+                <strong>Professional Recognition:</strong> Valued expertise and
+                contribution acknowledgment
+              </li>
+              <li>
+                <strong>Growth Opportunities:</strong> Clear pathways for
+                advancement and development
+              </li>
+              <li>
+                <strong>Supportive Environment:</strong> Reduced isolation and
+                increased peer support
+              </li>
+              <li>
+                <strong>Meaningful Work:</strong> Connection between
+                professional learning and student impact
+              </li>
+            </ul>
+          </div>
+
+          <div class="responsibility-card">
+            <h3>Career Advancement Preparation</h3>
+            <ul>
+              <li>
+                <strong>Leadership Readiness:</strong> Experience in leading
+                collaborative initiatives
+              </li>
+              <li>
+                <strong>Innovation Skills:</strong> Practice in developing and
+                implementing new approaches
+              </li>
+              <li>
+                <strong>Network Building:</strong> Strong professional
+                relationships and connections
+              </li>
+              <li>
+                <strong>Expertise Development:</strong> Deep knowledge in
+                specialized areas
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <h2>Staff Engagement Metrics</h2>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-number">90%</div>
+            <p>Staff Reporting Increased Job Satisfaction</p>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">85%</div>
+            <p>Active Participation in Professional Learning</p>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">75%</div>
+            <p>Staff Pursuing Additional Professional Development</p>
+          </div>
+        </div>
+
+        <h2>Professional Growth Timeline</h2>
+        <div class="timeline-item">
+          <h3>Short-term (3-6 months)</h3>
+          <ul>
+            <li>Increased comfort in sharing professional challenges</li>
+            <li>Active participation in learning communities</li>
+            <li>Implementation of new collaborative practices</li>
+          </ul>
+        </div>
+
+        <div class="timeline-item">
+          <h3>Medium-term (6-12 months)</h3>
+          <ul>
+            <li>Measurable improvement in professional competencies</li>
+            <li>Leadership of collaborative learning initiatives</li>
+            <li>Mentoring of newer staff members</li>
+          </ul>
+        </div>
+
+        <div class="timeline-item">
+          <h3>Long-term (12+ months)</h3>
+          <ul>
+            <li>Sustained professional learning habits</li>
+            <li>Innovation leadership and initiative development</li>
+            <li>Career advancement and expanded responsibilities</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Slide 14: Risk Assessment & Mitigation -->
+      <div class="slide">
+        <h1>Risk Assessment & Mitigation</h1>
+
+        <div class="highlight">
+          <h2>Proactive Risk Management Strategy</h2>
+          <p>
+            Comprehensive identification and mitigation of potential challenges
+            to ensure successful implementation and sustainable culture
+            development.
+          </p>
+        </div>
+
+        <h2>High-Priority Risks & Mitigation Strategies</h2>
+
+        <div class="timeline-item">
+          <h3>Risk: Staff Resistance to Change</h3>
+          <p>
+            <strong>Probability:</strong> Medium | <strong>Impact:</strong> High
+          </p>
+          <ul>
+            <li>
+              <strong>Mitigation:</strong> Extensive communication about
+              benefits and involvement in planning
+            </li>
+            <li>
+              <strong>Strategy:</strong> Gradual implementation with early wins
+              and success stories
+            </li>
+            <li>
+              <strong>Monitoring:</strong> Regular pulse surveys and feedback
+              sessions
+            </li>
+            <li>
+              <strong>Contingency:</strong> Additional support and personalized
+              approach for reluctant staff
+            </li>
+          </ul>
+        </div>
+
+        <div class="timeline-item">
+          <h3>Risk: Insufficient Time for Implementation</h3>
+          <p>
+            <strong>Probability:</strong> Medium | <strong>Impact:</strong> High
+          </p>
+          <ul>
+            <li>
+              <strong>Mitigation:</strong> Built-in buffer time and flexible
+              scheduling
+            </li>
+            <li>
+              <strong>Strategy:</strong> Integration with existing processes
+              rather than additional workload
+            </li>
+            <li>
+              <strong>Monitoring:</strong> Weekly progress reviews and timeline
+              adjustments
+            </li>
+            <li>
+              <strong>Contingency:</strong> Phase priority adjustment and
+              resource reallocation
+            </li>
+          </ul>
+        </div>
+
+        <div class="timeline-item">
+          <h3>Risk: Leadership Turnover</h3>
+          <p>
+            <strong>Probability:</strong> Low | <strong>Impact:</strong> High
+          </p>
+          <ul>
+            <li>
+              <strong>Mitigation:</strong> Distributed leadership model and
+              succession planning
+            </li>
+            <li>
+              <strong>Strategy:</strong> Documentation of all processes and
+              cross-training
+            </li>
+            <li>
+              <strong>Monitoring:</strong> Regular leadership stability
+              assessment
+            </li>
+            <li>
+              <strong>Contingency:</strong> Rapid onboarding process for new
+              leaders
+            </li>
+          </ul>
+        </div>
+
+        <h2>Medium-Priority Risks</h2>
+        <table>
+          <tr>
+            <th>Risk</th>
+            <th>Mitigation Strategy</th>
+            <th>Monitoring Method</th>
+          </tr>
+          <tr>
+            <td>Resource Constraints</td>
+            <td>Phased implementation, creative resource use</td>
+            <td>Budget tracking, resource utilization reports</td>
+          </tr>
+          <tr>
+            <td>Technology Challenges</td>
+            <td>User-friendly platforms, comprehensive training</td>
+            <td>Technical support metrics, user satisfaction</td>
+          </tr>
+          <tr>
+            <td>External Pressures</td>
+            <td>Clear communication of benefits, stakeholder engagement</td>
+            <td>Stakeholder feedback, external communication tracking</td>
+          </tr>
+          <tr>
+            <td>Sustainability Challenges</td>
+            <td>Embedding in systems, continuous reinforcement</td>
+            <td>Long-term engagement metrics, culture assessments</td>
+          </tr>
+        </table>
+
+        <h2>Risk Monitoring Dashboard</h2>
+        <ul>
+          <li>
+            <strong>Weekly Risk Assessment:</strong> Team leaders evaluate
+            implementation risks
+          </li>
+          <li>
+            <strong>Monthly Mitigation Review:</strong> Effectiveness of risk
+            strategies assessment
+          </li>
+          <li>
+            <strong>Quarterly Risk Update:</strong> Comprehensive risk profile
+            revision
+          </li>
+          <li>
+            <strong>Contingency Activation:</strong> Clear triggers and response
+            protocols
+          </li>
+        </ul>
+      </div>
+
+      <!-- Slide 15: Resource Requirements -->
+      <div class="slide">
+        <h1>Resource Requirements</h1>
+
+        <div class="highlight">
+          <h2>Comprehensive Resource Planning</h2>
+          <p>
+            Strategic allocation of human, financial, technological, and
+            physical resources to ensure successful implementation and long-term
+            sustainability of the learning culture initiative.
+          </p>
+        </div>
+
+        <h2>Human Resources</h2>
+
+        <div class="responsibility-grid">
+          <div class="responsibility-card">
+            <h3>Dedicated Implementation Team</h3>
+            <ul>
+              <li>
+                <strong>5 Phase Leaders:</strong> Ms. Minimol, Ms. Bindhu, Ms.
+                Rashida, Mr. Rajesh, Mr. Dileep
+              </li>
+              <li>
+                <strong>Time Commitment:</strong> 20% of work time during
+                leadership phases
+              </li>
+              <li>
+                <strong>Support Staff:</strong> Administrative and technical
+                support personnel
+              </li>
+              <li>
+                <strong>External Consultants:</strong> As needed for specialized
+                expertise
+              </li>
+            </ul>
+          </div>
+
+          <div class="responsibility-card">
+            <h3>Staff Participation Requirements</h3>
+            <ul>
+              <li>
+                <strong>All Staff Engagement:</strong> 100% participation in
+                culture initiatives
+              </li>
+              <li>
+                <strong>Time Allocation:</strong> 4-6 hours per month for
+                learning activities
+              </li>
+              <li>
+                <strong>Professional Development:</strong> Dedicated time for
+                collaborative learning
+              </li>
+              <li>
+                <strong>Leadership Opportunities:</strong> Rotating facilitation
+                responsibilities
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <h2>Financial Resource Allocation</h2>
+        <table>
+          <tr>
+            <th>Category</th>
+            <th>Budget Estimate</th>
+            <th>Purpose</th>
+            <th>Timeline</th>
+          </tr>
+          <tr>
+            <td>Professional Development</td>
+            <td>40% of total budget</td>
+            <td>Training, workshops, external expertise</td>
+            <td>Throughout implementation</td>
+          </tr>
+          <tr>
+            <td>Technology & Platforms</td>
+            <td>25% of total budget</td>
+            <td>Learning management systems, collaboration tools</td>
+            <td>Months 1-3</td>
+          </tr>
+          <tr>
+            <td>Materials & Resources</td>
+            <td>20% of total budget</td>
+            <td>Learning materials, assessment tools, documentation</td>
+            <td>Throughout implementation</td>
+          </tr>
+          <tr>
+            <td>Events & Recognition</td>
+            <td>10% of total budget</td>
+            <td>Launch events, celebrations, awards</td>
+            <td>Key milestones</td>
+          </tr>
+          <tr>
+            <td>Contingency</td>
+            <td>5% of total budget</td>
+            <td>Unexpected needs, risk mitigation</td>
+            <td>As needed</td>
+          </tr>
+        </table>
+
+        <h2>Technological Infrastructure</h2>
+        <div class="timeline-item">
+          <h3>Required Technology Solutions</h3>
+          <ul>
+            <li>
+              <strong>Learning Management System:</strong> Platform for resource
+              sharing and collaboration
+            </li>
+            <li>
+              <strong>Communication Tools:</strong> Professional networking and
+              discussion platforms
+            </li>
+            <li>
+              <strong>Assessment Systems:</strong> Tools for measuring
+              psychological safety and engagement
+            </li>
+            <li>
+              <strong>Documentation Platforms:</strong> Knowledge management and
+              best practice sharing
+            </li>
+          </ul>
+        </div>
+
+        <h2>Physical Space Requirements</h2>
+        <ul>
+          <li>
+            <strong>Collaborative Learning Spaces:</strong> Flexible meeting
+            rooms for group learning
+          </li>
+          <li>
+            <strong>Quiet Reflection Areas:</strong> Individual learning and
+            planning spaces
+          </li>
+          <li>
+            <strong>Technology-Equipped Rooms:</strong> Spaces for virtual
+            collaboration and training
+          </li>
+          <li>
+            <strong>Resource Libraries:</strong> Physical and digital learning
+            material storage
+          </li>
+        </ul>
+      </div>
+
+      <!-- Slide 16: Success Metrics & Evaluation Framework -->
+      <div class="slide">
+        <h1>Success Metrics & Evaluation Framework</h1>
+
+        <div class="highlight">
+          <h2>Comprehensive Assessment Strategy</h2>
+          <p>
+            Multi-dimensional evaluation framework ensuring accountability,
+            continuous improvement, and demonstration of impact across all
+            levels of the organization.
+          </p>
+        </div>
+
+        <h2>Key Performance Indicators</h2>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <h3>Psychological Safety Index</h3>
+            <div class="stat-number">8.5/10</div>
+            <p>Target Score by April 2026</p>
+          </div>
+          <div class="stat-card">
+            <h3>Professional Engagement Rate</h3>
+            <div class="stat-number">95%</div>
+            <p>Active Participation in Learning</p>
+          </div>
+          <div class="stat-card">
+            <h3>Collaborative Learning Hours</h3>
+            <div class="stat-number">720</div>
+            <p>Annual Hours per Staff Member</p>
+          </div>
+        </div>
+
+        <h2>Evaluation Methodology</h2>
+
+        <div class="timeline-item">
+          <h3>Quantitative Measures</h3>
+          <ul>
+            <li>
+              <strong>Pre-Post Surveys:</strong> Psychological safety, job
+              satisfaction, professional efficacy
+            </li>
+            <li>
+              <strong>Participation Tracking:</strong> Engagement in learning
+              activities, PLC attendance
+            </li>
+            <li>
+              <strong>Performance Metrics:</strong> Professional competency
+              assessments, goal achievement
+            </li>
+            <li>
+              <strong>Student Outcomes:</strong> Academic achievement,
+              engagement, behavioral indicators
+            </li>
+          </ul>
+        </div>
+
+        <div class="timeline-item">
+          <h3>Qualitative Measures</h3>
+          <ul>
+            <li>
+              <strong>Focus Groups:</strong> Staff experiences, cultural
+              changes, professional growth stories
+            </li>
+            <li>
+              <strong>Individual Interviews:</strong> Deep insights into
+              personal and professional development
+            </li>
+            <li>
+              <strong>Observational Studies:</strong> Changes in collaborative
+              behaviors, communication patterns
+            </li>
+            <li>
+              <strong>Case Studies:</strong> Detailed analysis of successful
+              learning culture examples
+            </li>
+          </ul>
+        </div>
+
+        <h2>Evaluation Timeline</h2>
+        <table>
+          <tr>
+            <th>Evaluation Phase</th>
+            <th>Timeline</th>
+            <th>Focus Areas</th>
+            <th>Methods</th>
+          </tr>
+          <tr>
+            <td>Baseline Assessment</td>
+            <td>July 2025</td>
+            <td>Current state measurement</td>
+            <td>Surveys, interviews, observations</td>
+          </tr>
+          <tr>
+            <td>Mid-Implementation Review</td>
+            <td>December 2025</td>
+            <td>Progress assessment, adjustments</td>
+            <td>Mixed methods evaluation</td>
+          </tr>
+          <tr>
+            <td>Final Evaluation</td>
+            <td>April 2026</td>
+            <td>Comprehensive impact assessment</td>
+            <td>Full evaluation protocol</td>
+          </tr>
+          <tr>
+            <td>Sustainability Review</td>
+            <td>October 2026</td>
+            <td>Long-term culture maintenance</td>
+            <td>Follow-up assessments</td>
+          </tr>
+        </table>
+
+        <h2>Data Collection & Analysis</h2>
+        <ul>
+          <li>
+            <strong>Mixed Methods Approach:</strong> Integration of quantitative
+            and qualitative data
+          </li>
+          <li>
+            <strong>Multiple Data Sources:</strong> Triangulation for validity
+            and reliability
+          </li>
+          <li>
+            <strong>Regular Monitoring:</strong> Monthly progress updates and
+            quarterly reviews
+          </li>
+          <li>
+            <strong>Stakeholder Involvement:</strong> Participatory evaluation
+            with staff input
+          </li>
+          <li>
+            <strong>External Validation:</strong> Independent assessment of
+            culture change
+          </li>
+        </ul>
+      </div>
+
+      <!-- Slide 17: Stakeholder Engagement Strategy -->
+      <div class="slide">
+        <h1>Stakeholder Engagement Strategy</h1>
+
+        <div class="highlight">
+          <h2>Comprehensive Stakeholder Involvement</h2>
+          <p>
+            Strategic engagement of all stakeholders to ensure buy-in, support,
+            and active participation in the learning culture development
+            initiative.
+          </p>
+        </div>
+
+        <h2>Primary Stakeholders</h2>
+
+        <div class="responsibility-grid">
+          <div class="responsibility-card">
+            <h3>Education Board Officials</h3>
+            <p><strong>Engagement Strategy:</strong></p>
+            <ul>
+              <li>Monthly progress briefings with detailed metrics</li>
+              <li>Quarterly impact reports with student outcome data</li>
+              <li>Annual comprehensive evaluation presentations</li>
+              <li>Invitation to key milestone celebrations</li>
+            </ul>
+            <p>
+              <strong>Expected Support:</strong> Policy endorsement, resource
+              approval
+            </p>
+          </div>
+
+          <div class="responsibility-card">
+            <h3>School Leadership Team</h3>
+            <p><strong>Engagement Strategy:</strong></p>
+            <ul>
+              <li>Weekly implementation coordination meetings</li>
+              <li>Leadership skill development workshops</li>
+              <li>Shared decision-making in adaptation strategies</li>
+              <li>Recognition as culture change champions</li>
+            </ul>
+            <p>
+              <strong>Expected Support:</strong> Active leadership, resource
+              allocation
+            </p>
+          </div>
+
+          <div class="responsibility-card">
+            <h3>Teaching Staff</h3>
+            <p><strong>Engagement Strategy:</strong></p>
+            <ul>
+              <li>Inclusive planning and feedback sessions</li>
+              <li>Professional development opportunities</li>
+              <li>Recognition of contributions and achievements</li>
+              <li>Collaborative decision-making in implementation</li>
+            </ul>
+            <p>
+              <strong>Expected Support:</strong> Active participation, peer
+              leadership
+            </p>
+          </div>
+        </div>
+
+        <h2>Secondary Stakeholders</h2>
+
+        <div class="timeline-item">
+          <h3>Students & Families</h3>
+          <ul>
+            <li>
+              <strong>Communication:</strong> Regular updates on educational
+              improvements
+            </li>
+            <li>
+              <strong>Involvement:</strong> Feedback on learning experience
+              changes
+            </li>
+            <li>
+              <strong>Benefits:</strong> Improved educational quality and
+              outcomes
+            </li>
+            <li>
+              <strong>Support:</strong> Understanding and endorsement of changes
+            </li>
+          </ul>
+        </div>
+
+        <div class="timeline-item">
+          <h3>Community Partners</h3>
+          <ul>
+            <li>
+              <strong>Engagement:</strong> Information sharing about culture
+              initiative
+            </li>
+            <li>
+              <strong>Collaboration:</strong> Opportunities for community
+              learning partnerships
+            </li>
+            <li>
+              <strong>Recognition:</strong> External validation and support
+            </li>
+            <li>
+              <strong>Sustainability:</strong> Long-term community investment
+            </li>
+          </ul>
+        </div>
+
+        <h2>Communication Plan</h2>
+        <table>
+          <tr>
+            <th>Stakeholder Group</th>
+            <th>Communication Method</th>
+            <th>Frequency</th>
+            <th>Key Messages</th>
+          </tr>
+          <tr>
+            <td>Education Board</td>
+            <td>Formal presentations, reports</td>
+            <td>Monthly/Quarterly</td>
+            <td>Progress, impact, resource needs</td>
+          </tr>
+          <tr>
+            <td>School Leadership</td>
+            <td>Meetings, workshops</td>
+            <td>Weekly</td>
+            <td>Implementation details, challenges, successes</td>
+          </tr>
+          <tr>
+            <td>Staff</td>
+            <td>Workshops, newsletters, forums</td>
+            <td>Bi-weekly</td>
+            <td>Professional development, opportunities, recognition</td>
+          </tr>
+          <tr>
+            <td>Students/Families</td>
+            <td>Newsletters, meetings</td>
+            <td>Monthly</td>
+            <td>Educational improvements, benefits</td>
+          </tr>
+        </table>
+      </div>
+
+      <!-- Slide 18: Long-term Sustainability Plan -->
+      <div class="slide">
+        <h1>Long-term Sustainability Plan</h1>
+
+        <div class="highlight">
+          <h2>Ensuring Permanent Culture Transformation</h2>
+          <p>
+            Comprehensive strategy for maintaining and continuously improving
+            the learning culture beyond the initial implementation period,
+            creating lasting organizational change.
+          </p>
+        </div>
+
+        <h2>Sustainability Pillars</h2>
+
+        <div class="responsibility-grid">
+          <div class="responsibility-card">
+            <h3>Systemic Integration</h3>
+            <ul>
+              <li>
+                <strong>Policy Embedding:</strong> Learning culture principles
+                in organizational policies
+              </li>
+              <li>
+                <strong>Process Integration:</strong> Collaboration built into
+                daily workflows
+              </li>
+              <li>
+                <strong>Performance Systems:</strong> Learning culture metrics
+                in evaluation systems
+              </li>
+              <li>
+                <strong>Budget Allocation:</strong> Ongoing funding for culture
+                maintenance
+              </li>
+            </ul>
+          </div>
+
+          <div class="responsibility-card">
+            <h3>Leadership Development</h3>
+            <ul>
+              <li>
+                <strong>Succession Planning:</strong> Preparation of future
+                culture leaders
+              </li>
+              <li>
+                <strong>Leadership Pipeline:</strong> Continuous development of
+                learning facilitators
+              </li>
+              <li>
+                <strong>Distributed Leadership:</strong> Culture ownership at
+                all organizational levels
+              </li>
+              <li>
+                <strong>External Networks:</strong> Connections with learning
+                culture communities
+              </li>
+            </ul>
+          </div>
+
+          <div class="responsibility-card">
+            <h3>Continuous Innovation</h3>
+            <ul>
+              <li>
+                <strong>Research Integration:</strong> Ongoing adoption of best
+                practices
+              </li>
+              <li>
+                <strong>Experimentation Culture:</strong> Safe spaces for trying
+                new approaches
+              </li>
+              <li>
+                <strong>External Learning:</strong> Connections with educational
+                research
+              </li>
+              <li>
+                <strong>Adaptive Capacity:</strong> Ability to evolve with
+                changing needs
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <h2>Five-Year Vision</h2>
+
+        <div class="timeline-item">
+          <h3>Year 1-2: Foundation Consolidation</h3>
+          <ul>
+            <li>
+              Embed learning culture practices in all organizational systems
+            </li>
+            <li>
+              Develop internal capacity for culture maintenance and improvement
+            </li>
+            <li>Establish robust measurement and feedback systems</li>
+            <li>Create recognition and celebration traditions</li>
+          </ul>
+        </div>
+
+        <div class="timeline-item">
+          <h3>Year 3-5: Innovation and Expansion</h3>
+          <ul>
+            <li>
+              Lead learning culture development in broader educational networks
+            </li>
+            <li>Develop innovative approaches to professional learning</li>
+            <li>Share best practices with other educational institutions</li>
+            <li>Achieve recognition as a model learning organization</li>
+          </ul>
+        </div>
+
+        <h2>Sustainability Indicators</h2>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <h3>Culture Persistence</h3>
+            <div class="stat-number">95%</div>
+            <p>Maintenance of High Psychological Safety</p>
+          </div>
+          <div class="stat-card">
+            <h3>Innovation Rate</h3>
+            <div class="stat-number">12</div>
+            <p>New Learning Initiatives Annually</p>
+          </div>
+          <div class="stat-card">
+            <h3>Leadership Development</h3>
+            <div class="stat-number">100%</div>
+            <p>Staff with Culture Leadership Experience</p>
+          </div>
+        </div>
+
+        <h2>Continuous Improvement Mechanisms</h2>
+        <ul>
+          <li>
+            <strong>Annual Culture Assessments:</strong> Comprehensive
+            evaluation of culture health
+          </li>
+          <li>
+            <strong>Quarterly Innovation Reviews:</strong> Assessment of new
+            learning approaches
+          </li>
+          <li>
+            <strong>Monthly Feedback Cycles:</strong> Regular input on culture
+            experiences
+          </li>
+          <li>
+            <strong>Yearly Strategic Planning:</strong> Long-term culture
+            development planning
+          </li>
+          <li>
+            <strong>External Benchmarking:</strong> Comparison with best
+            practice organizations
+          </li>
+        </ul>
+      </div>
+
+      <!-- Slide 19: Implementation Support & Resources -->
+      <div class="slide">
+        <h1>Implementation Support & Resources</h1>
+
+        <div class="highlight">
+          <h2>Comprehensive Support Ecosystem</h2>
+          <p>
+            Detailed resource guide and support system to facilitate successful
+            implementation of the learning culture development initiative across
+            all phases.
+          </p>
+        </div>
+
+        <h2>Training & Development Resources</h2>
+
+        <div class="responsibility-grid">
+          <div class="responsibility-card">
+            <h3>Leadership Development Program</h3>
+            <ul>
+              <li>
+                <strong>Psychological Safety Leadership:</strong> 16-hour
+                certification program
+              </li>
+              <li>
+                <strong>Collaborative Facilitation:</strong> Skills for leading
+                learning communities
+              </li>
+              <li>
+                <strong>Change Management:</strong> Leading organizational
+                culture transformation
+              </li>
+              <li>
+                <strong>Assessment & Evaluation:</strong> Measuring culture
+                development progress
+              </li>
+            </ul>
+          </div>
+
+          <div class="responsibility-card">
+            <h3>Staff Development Workshops</h3>
+            <ul>
+              <li>
+                <strong>Learning Culture Fundamentals:</strong> Understanding
+                psychological safety
+              </li>
+              <li>
+                <strong>Collaborative Learning Skills:</strong> Peer learning
+                and knowledge sharing
+              </li>
+              <li>
+                <strong>Professional Reflection:</strong> Self-assessment and
+                growth planning
+              </li>
+              <li>
+                <strong>Innovation & Experimentation:</strong> Safe failure and
+                continuous improvement
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <h2>Technical Resources</h2>
+
+        <div class="timeline-item">
+          <h3>Digital Platforms & Tools</h3>
+          <ul>
+            <li>
+              <strong>Learning Management System:</strong> Centralized resource
+              and collaboration hub
+            </li>
+            <li>
+              <strong>Assessment Tools:</strong> Psychological safety and
+              engagement measurement
+            </li>
+            <li>
+              <strong>Communication Platforms:</strong> Professional networking
+              and discussion forums
+            </li>
+            <li>
+              <strong>Documentation Systems:</strong> Knowledge management and
+              best practice sharing
+            </li>
+          </ul>
+        </div>
+
+        <h2>Implementation Guides</h2>
+        <table>
+          <tr>
+            <th>Resource</th>
+            <th>Purpose</th>
+            <th>Target Audience</th>
+            <th>Format</th>
+          </tr>
+          <tr>
+            <td>Phase Implementation Guides</td>
+            <td>Step-by-step implementation instructions</td>
+            <td>Phase Leaders</td>
+            <td>Digital & Print</td>
+          </tr>
+          <tr>
+            <td>Facilitation Toolkits</td>
+            <td>Resources for leading learning sessions</td>
+            <td>All Staff</td>
+            <td>Digital Templates</td>
+          </tr>
+          <tr>
+            <td>Assessment Instruments</td>
+            <td>Measuring culture development progress</td>
+            <td>Leadership Team</td>
+            <td>Digital Surveys</td>
+          </tr>
+          <tr>
+            <td>Best Practice Library</td>
+            <td>Successful culture development examples</td>
+            <td>All Stakeholders</td>
+            <td>Online Repository</td>
+          </tr>
+        </table>
+
+        <h2>External Support Network</h2>
+        <ul>
+          <li>
+            <strong>Educational Consultants:</strong> Specialists in learning
+            culture development
+          </li>
+          <li>
+            <strong>Research Partners:</strong> Universities and research
+            institutions
+          </li>
+          <li>
+            <strong>Professional Networks:</strong> Learning culture
+            practitioner communities
+          </li>
+          <li>
+            <strong>Peer Organizations:</strong> Schools with successful culture
+            initiatives
+          </li>
+          <li>
+            <strong>Technology Vendors:</strong> Platform and tool support
+            services
+          </li>
+        </ul>
+
+        <h2>Ongoing Support Structure</h2>
+        <div class="timeline-item">
+          <h3>Monthly Support Activities</h3>
+          <ul>
+            <li>Implementation team coaching sessions</li>
+            <li>Peer learning network meetings</li>
+            <li>Technical support and troubleshooting</li>
+            <li>Resource updates and new tool training</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Slide 20: Call to Action -->
+      <div class="slide">
+        <h1>Call to Action</h1>
+
+        <div class="highlight">
+          <h2>Transforming Education Through Learning Culture</h2>
+          <p>
+            The time is now to invest in creating a psychologically safe,
+            collaborative learning environment that will transform our
+            educational institution and positively impact generations of
+            students.
+          </p>
+        </div>
+
+        <h2>Immediate Next Steps</h2>
+
+        <div class="timeline-item">
+          <h3>Phase 1: Board Approval & Resource Commitment</h3>
+          <p><strong>Timeline:</strong> Next 30 days</p>
+          <ul>
+            <li>
+              <strong>Board Resolution:</strong> Formal approval of learning
+              culture initiative
+            </li>
+            <li>
+              <strong>Budget Allocation:</strong> Commitment of necessary
+              financial resources
+            </li>
+            <li>
+              <strong>Leadership Assignment:</strong> Official designation of
+              implementation team
+            </li>
+            <li>
+              <strong>Communication Launch:</strong> Announcement to all
+              stakeholders
+            </li>
+          </ul>
+        </div>
+
+        <div class="timeline-item">
+          <h3>Phase 2: Pre-Implementation Preparation</h3>
+          <p><strong>Timeline:</strong> 30-60 days from approval</p>
+          <ul>
+            <li>
+              <strong>Team Preparation:</strong> Training and preparation of
+              implementation leaders
+            </li>
+            <li>
+              <strong>Resource Procurement:</strong> Acquisition of necessary
+              tools and materials
+            </li>
+            <li>
+              <strong>Stakeholder Engagement:</strong> Detailed communication
+              with all staff
+            </li>
+            <li>
+              <strong>Baseline Planning:</strong> Finalization of assessment
+              methodology
+            </li>
+          </ul>
+        </div>
+
+        <h2>Expected Return on Investment</h2>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-number">300%</div>
+            <p>Projected ROI through improved outcomes</p>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">25%</div>
+            <p>Increase in staff satisfaction & retention</p>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">40%</div>
+            <p>Improvement in collaborative effectiveness</p>
+          </div>
+        </div>
+
+        <h2>Your Role in Transformation</h2>
+        <div class="responsibility-grid">
+          <div class="responsibility-card">
+            <h3>Education Board Officials</h3>
+            <ul>
+              <li>Approve initiative and resource allocation</li>
+              <li>Champion the learning culture vision</li>
+              <li>Support policy integration and sustainability</li>
+              <li>Celebrate and recognize achievements</li>
+            </ul>
+          </div>
+
+          <div class="responsibility-card">
+            <h3>School Leadership</h3>
+            <ul>
+              <li>Lead by example in collaborative learning</li>
+              <li>Support staff through culture transition</li>
+              <li>Ensure adequate resources and time</li>
+              <li>Monitor progress and make adjustments</li>
+            </ul>
+          </div>
+        </div>
+
+        <h2>The Future We're Creating</h2>
+        <p
+          style="
+            font-size: 1.4em;
+            text-align: center;
+            color: #2e86ab;
+            font-weight: bold;
+            margin: 30px 0;
+          "
+        >
+          "A learning organization where every educator thrives in psychological
+          safety, collaboration drives innovation, and student success is the
+          natural outcome of our collective professional growth."
+        </p>
+
+        <div class="highlight">
+          <h3>Commitment Request</h3>
+          <p>
+            <strong
+              >We respectfully request your approval to proceed with this
+              transformative initiative that will:</strong
+            >
+          </p>
+          <ul>
+            <li>
+              Create a model learning organization for the educational sector
+            </li>
+            <li>
+              Significantly improve student learning outcomes and experiences
+            </li>
+            <li>
+              Enhance professional satisfaction and development for all staff
+            </li>
+            <li>Establish a sustainable culture of continuous improvement</li>
+            <li>Generate measurable positive impact within 9 months</li>
+          </ul>
+        </div>
+        <img
+          class="asset"
+          src="call_to_action.png"
+          alt="Commitment Request Visual"
+        />
+        <!-- Feedback Button -->
+        <div style="text-align: center">
+          <button class="feedback-btn" onclick="openFeedbackModal()">
+            📝 Share Your Feedback
+          </button>
+        </div>
+      </div>
+
+      <!-- Feedback Modal -->
+      <div id="feedbackModal" class="modal">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2>Your Feedback Matters</h2>
+            <span class="close" onclick="closeFeedbackModal()">&times;</span>
+          </div>
+          <div class="modal-body">
+            <!-- Placeholder for now - replace with actual Google Form embed when ready -->
+            <div class="form-placeholder">
+              <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSeiejB9xow5Hjhs6-F8vclhvNKjqytI7VlU_5DTSRus7jYq6w/viewform?embedded=true" width="640" height="2826" frameborder="0" marginheight="0" marginwidth="0">Loading…</iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav">
+        <button class="btn" id="prev" onclick="navigate(-1)">← Previous</button>
+        <button class="btn" id="next" onclick="navigate(1)">Next →</button>
+      </div>
+    </div>
+
+    <script>
+      const slides = document.querySelectorAll(".slide");
+      let idx = 0;
+      document.getElementById("total").textContent = slides.length;
+
+      function show(i) {
+        slides.forEach((s, j) => s.classList.toggle("active", j === i));
+        document.getElementById("current").textContent = i + 1;
+        document.getElementById("prev").disabled = i === 0;
+        document.getElementById("next").disabled = i === slides.length - 1;
+      }
+
+      function navigate(n) {
+        idx = Math.min(Math.max(0, idx + n), slides.length - 1);
+        show(idx);
+      }
+
+      // Modal functions
+      function openFeedbackModal() {
+        document.getElementById("feedbackModal").style.display = "block";
+      }
+
+      function closeFeedbackModal() {
+        document.getElementById("feedbackModal").style.display = "none";
+      }
+
+      // Close modal when clicking outside of it
+      window.onclick = function (event) {
+        const modal = document.getElementById("feedbackModal");
+        if (event.target == modal) {
+          modal.style.display = "none";
+        }
+      };
+
+      document.addEventListener("keydown", (e) => {
+        if (
+          (e.key === "ArrowRight" || e.key === " ") &&
+          idx < slides.length - 1
+        )
+          navigate(1);
+        if (e.key === "ArrowLeft" && idx > 0) navigate(-1);
+        if (e.key === "Home") {
+          idx = 0;
+          show(idx);
+        }
+        if (e.key === "End") {
+          idx = slides.length - 1;
+          show(idx);
+        }
+      });
+      show(0);
+    </script>
+  </body>
+</html>
